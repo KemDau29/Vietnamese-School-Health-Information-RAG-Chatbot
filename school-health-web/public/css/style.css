@@ -1,0 +1,373 @@
+/* ===== RESET & BASE ===== */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: #f2f2f2;
+    transition: background 0.3s;
+}
+
+body.dark {
+    background: #121212;
+}
+
+/* ===== APP LAYOUT ===== */
+.chat-app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.chat-header {
+    padding: 24px 24px;
+    background: #4a90e2;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.chat-header p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+
+
+.nav-menu li a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: white;
+}
+
+.nav-menu li a.active {
+    color: white;
+    border-bottom: 2px solid white;
+    padding-bottom: 4px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+/* ===== CHAT BODY ===== */
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+.chat-inner {
+    width: 100%;
+    max-width: 900px; /* Thu hẹp lại một chút để dễ đọc tin nhắn hơn */
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== MESSAGE BUBBLES ===== */
+.message {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    max-width: 75%;
+    line-height: 1.5;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+    position: relative;
+}
+
+.message.user {
+    background: #4a90e2;
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.message.bot {
+    background: #e5e5ea;
+    color: #000;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+body.dark .message.bot {
+    background: #2f2f2f;
+    color: #eee;
+}
+
+/* ===== INPUT AREA ===== */
+
+
+
+
+.chat-input button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: #4a90e2;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.chat-input button:hover {
+    transform: scale(1.05);
+    background: #357abd;
+}
+
+/* ===== EMPTY STATE & SUGGESTIONS ===== */
+.empty-state {
+    text-align: center;
+    margin-top: 60px;
+    color: #6c757d;
+}
+
+.suggestion-cards {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.suggestion-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.suggestion-card:hover {
+    border-color: #4a90e2;
+    background: #f8fbff;
+    transform: translateY(-3px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+:root {
+            --primary-color: #4a90e2;
+            --primary-dark: #357abd;
+            --bg-chat: #f7f9fc;
+        }
+
+        /* Reset để tràn màn hình */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Chặn scroll toàn trang, chỉ scroll trong chat-body */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .chat-app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh; /* Chiều cao tối đa màn hình */
+            width: 100vw;  /* Chiều rộng tối đa màn hình */
+            background-color: white;
+        }
+
+        /* Header Tràn ngang */
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 0 30px;
+            height: 70px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 10px 0;
+        }
+
+        .nav-menu a.active, .nav-menu a:hover {
+            color: white;
+            border-bottom: 2px solid white;
+        }
+
+        /* Body Chat Tràn rộng */
+        .chat-body {
+           flex: 1;
+            overflow-y: auto;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column; /* Quan trọng để khung không bị bóp nghẹt */
+            align-items: center;
+            background-color: var(--bg-body);
+        }
+
+        .chat-inner {
+            width: 100%;
+            max-width: 900px; /* Nội dung vẫn tập trung ở giữa để dễ đọc */
+            
+            width: 100%;
+        max-width: 900px; /* Thu hẹp lại một chút để dễ đọc tin nhắn hơn */
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        }
+
+        /* Empty State & Suggestions */
+        .empty-state {
+            text-align: center;
+            margin-top: 5vh;
+        }
+
+        .suggestion-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .suggestion-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e0e6ed;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+        }
+
+        .suggestion-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .suggestion-card i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Thanh Input cố định ở dưới */
+        .chat-input {
+            background: white;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chat-input-inner {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 20px;
+            display: flex;
+            align-items: center;
+            background: #f1f3f5;
+            padding: 8px 15px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .chat-input-inner:focus-within {
+            background: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(74,144,226,0.1);
+        }
+
+        #user-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover { background: var(--primary-dark); }
+
+        /* Animation cho Status Dot */
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 8px #2ecc71;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }

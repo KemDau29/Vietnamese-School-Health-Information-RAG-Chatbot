@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu - Health School Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --accent-color: #2ecc71;
+            --text-dark: #2c3e50;
+        }
+
+        /* Hiệu ứng Fade-in khi tải trang */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-container {
+           width: 100%;
+            max-width: 900px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: auto; 
+            display: block; 
+            margin-bottom: 50px; 
+        }
+
+        /* Card thông tin sinh viên */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .school-logo {
+            width: 100px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .student-info h4 { margin: 5px 0; color: var(--text-dark); }
+        .student-info p { margin: 2px 0; font-size: 0.95rem; color: #666; }
+
+        /* Grid cho mục tiêu và đối tượng */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .info-box {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .info-box:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(74,144,226,0.1);
+            transform: translateY(-5px);
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: #e1eeff;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .back-btn {
+            background: var(--primary-color);
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn:hover { background: #357abd; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="chat-app">
+        <header class="chat-header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <i class="fas fa-user-md" style="font-size: 2rem;"></i>
+            <div>
+                <h3 style="margin:0; letter-spacing: 1px;">HEALTH SCHOOL AI</h3>
+                <div style="font-size: 0.75rem; opacity: 0.9;">
+                    <span class="status-dot"></span> Hệ thống đang trực tuyến
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="/">Trang chủ</a></li>
+                <li><a href="/gioi-thieu" class="active">Giới thiệu</a></li>
+                <li><a href="/huong-dan">Hướng dẫn</a></li>
+            </ul>
+        </nav>
+    </header>
+
+        <div class="chat-body fade-in">
+            <div class="intro-container">
+                <div class="profile-card">
+                    <img src="https://cdn.haitrieu.com/wp-content/uploads/2021/09/Logo-DH-Su-Pham-Ky-Thuat-TP-Ho-Chi-Minh-HCMUTE.png" alt="HCMUTE Logo" class="school-logo">
+                    <div class="student-info">
+                        <p style="text-transform: uppercase; font-weight: bold; color: var(--primary-color); font-size: 0.8rem; letter-spacing: 1px;">Đồ án môn học IT Project</p>
+                        <h4>Sinh viên thực hiện: Vũ Hoàng Nam</h4>
+                        <p><i class="fas fa-id-card"></i> MSSV: 23110042</p>
+                        <p><i class="fas fa-user-tie"></i> GVHD: Msc. Quách Đình Hoàng</p>
+                        <p><i class="fas fa-university"></i> Trường Đại học Công Nghệ Kỹ thuật TP.HCM (HCMUTE)</p>
+                    </div>
+                </div>
+
+                <h2 style="color: var(--text-dark); text-align: center; margin-bottom: 30px;">Hệ thống Trợ lý Y tế Thông minh - RAG AI</h2>
+
+                <p style="text-align: center; font-style: italic; color: #666; margin-bottom: 30px;">
+                    "Ứng dụng trí tuệ nhân tạo vào việc tra cứu và hỗ trợ sơ cứu y tế nhanh chóng trong môi trường học đường."
+                </p>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h4 style="color: var(--primary-color);"><i class="fas fa-bullseye"></i> Mục tiêu dự án</h4>
+                        <ul style="padding-left: 20px; font-size: 0.9rem;">
+                            <li>Số hóa kho dữ liệu y tế học đường chính thống.</li>
+                            <li>Hỗ trợ ra quyết định sơ cứu tức thì trong tình huống khẩn cấp.</li>
+                            <li>Giảm thiểu sai sót thông tin nhờ công nghệ RAG.</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4 style="color: var(--accent-color);"><i class="fas fa-users"></i> Đối tượng hướng đến</h4>
+                        <ul style="padding-left: 20px; font-size: 0.9rem;">
+                            <li>Học sinh, sinh viên tra cứu kiến thức sức khỏe.</li>
+                            <li>Cán bộ y tế học đường quản lý tài liệu.</li>
+                            <li>Giáo viên hỗ trợ sơ cứu tại chỗ cho học sinh.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin: 30px 0;">
+                    <h4 style="color: var(--text-dark);"><i class="fas fa-code"></i> Công nghệ & Kỹ thuật sử dụng</h4>
+                    <div style="margin-top: 10px;">
+                        <span class="tech-tag">Gemma 3:1B (Google)</span>
+                        <span class="tech-tag">Retrieval-Augmented Generation (RAG)</span>
+                        <span class="tech-tag">FAISS Vector Database</span>
+                        <span class="tech-tag">Sentence Transformers (BGE-M3)</span>
+                        <span class="tech-tag">Node.js & Express</span>
+                        <span class="tech-tag">Python API (FastAPI/Flask)</span>
+                    </div>
+                </div>
+
+                
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="/" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Quay lại trải nghiệm ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

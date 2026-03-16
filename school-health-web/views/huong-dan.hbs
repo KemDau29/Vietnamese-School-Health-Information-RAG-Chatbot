@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn - Health School Assistant</title>
+    {{!-- <link rel="stylesheet" href="/css/style.css"> --}}
+    <link rel="stylesheet" href="/css/huongdan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body>
+    <div class="chat-app">
+        <header class="chat-header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-user-md" style="font-size: 2rem;"></i>
+            <div>
+                <h3 style="margin:0; letter-spacing: 1px;">HEALTH SCHOOL AI</h3>
+                <div style="font-size: 0.75rem; opacity: 0.9;">
+                    <span class="status-dot"></span> Hệ thống đang trực tuyến
+                </div>
+            </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/">Trang chủ</a></li>
+                    <li><a href="/gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="/huong-dan" class="active">Hướng dẫn</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="chat-body fade-in">
+            <div class="guide-container">
+                <div style="text-align: center; margin-bottom: 50px;">
+                    <h2 style="color: #2d3748; margin-bottom: 10px;">Làm sao để sử dụng trợ lý hiệu quả?</h2>
+                    <p style="color: #718096;">Hệ thống AI được thiết kế để truy xuất kiến thức y khoa dựa trên tài liệu thực tế.</p>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-icon">1</div>
+                    <h4 style="color: var(--primary-blue);">Kỹ thuật đặt câu hỏi (Prompt)</h4>
+                    <p>Hệ thống hoạt động dựa trên ngữ nghĩa. Bạn nên cung cấp đủ thông tin về <strong>đối tượng</strong> và <strong>triệu chứng</strong>.</p>
+                    <div class="prompt-tip">
+                        <div style="margin-bottom: 10px;"><i class="fas fa-times-circle" style="color: #e53e3e;"></i> Không nên: "Bị sốt"</div>
+                        <div><i class="fas fa-check-circle" style="color: #38a169;"></i> Nên hỏi: "Làm sao để hạ sốt cho học sinh lớp 3 tại trường khi chưa có thuốc?"</div>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-icon">2</div>
+                    <h4 style="color: var(--primary-blue);">Các chủ đề hệ thống am hiểu</h4>
+                    <p>Bạn có thể hỏi bất cứ điều gì thuộc phạm vi dữ liệu y tế học đường đã được nạp vào:</p>
+                    <div class="category-grid">
+                        <div class="category-item"><i class="fas fa-first-aid" style="color: #ed64a6;"></i> Sơ cứu thương tích</div>
+                        <div class="category-item"><i class="fas fa-virus" style="color: #48bb78;"></i> Bệnh truyền nhiễm</div>
+                        <div class="category-item"><i class="fas fa-apple-alt" style="color: #f6ad55;"></i> Dinh dưỡng & Vệ sinh</div>
+                        <div class="category-item"><i class="fas fa-eye" style="color: #4299e1;"></i> Bệnh lý học đường</div>
+                    </div>
+                </div>
+
+                
+
+                <div class="guide-step">
+                    <div class="step-icon">3</div>
+                    <h4 style="color: var(--primary-blue);">Kiểm tra nguồn trích dẫn</h4>
+                    <p>Mọi phản hồi từ AI đều đi kèm với mục <strong>"Nguồn trích dẫn"</strong>. Đây là các tài liệu gốc giúp đảm bảo thông tin không bị sai lệch (Hallucination).</p>
+                </div>
+
+                <div class="disclaimer-box">
+                    <h4 style="margin-top: 0; color: #975a16;"><i class="fas fa-user-shield"></i> Tuyên bố miễn trừ trách nhiệm</h4>
+                    <p style="color: #975a16; font-size: 0.95rem; line-height: 1.6;">
+                        Mọi thông tin từ trợ lý AI chỉ mang tính chất tham khảo dựa trên tài liệu đã có. 
+                        Hệ thống <strong>không thay thế</strong> quyết định của bác sĩ hoặc cán bộ chuyên môn. 
+                        Trong tình huống khẩn cấp, hãy liên hệ ngay với cơ sở y tế gần nhất hoặc gọi 115.
+                    </p>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="/" style="text-decoration: none; background: var(--primary-blue); color: white; padding: 15px 40px; border-radius: 30px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 12px rgba(74,144,226,0.3);">
+                        Trải nghiệm ngay <i class="fas fa-chevron-right" style="margin-left: 10px;"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

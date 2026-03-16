@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health School Assistant - AI Trợ lý Y tế</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+<div class="chat-app">
+    <header class="chat-header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <i class="fas fa-user-md" style="font-size: 2rem;"></i>
+            <div>
+                <h3 style="margin:0; letter-spacing: 1px;">HEALTH SCHOOL AI</h3>
+                <div style="font-size: 0.75rem; opacity: 0.9;">
+                    <span class="status-dot"></span> Hệ thống đang trực tuyến
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="/" class="active">Trang chủ</a></li>
+                <li><a href="/gioi-thieu">Giới thiệu</a></li>
+                <li><a href="/huong-dan">Hướng dẫn</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="chat-body" id="chat-box">
+        <div class="chat-inner">
+            <div class="empty-state">
+                <div style="margin-bottom: 20px;">
+                    <i class="fas fa-comment-medical" style="font-size: 4rem; color: var(--primary-color); opacity: 0.2;"></i>
+                </div>
+                <h2 style="color: #334e68;">Chào! Bạn cần hỗ trợ y tế gì hôm nay?</h2>
+                <p style="color: #627d98;">Hỏi về các triệu chứng bệnh, quy trình sơ cứu hoặc tư vấn sức khỏe học đường.</p>
+
+                <div class="suggestion-cards">
+                    <div class="suggestion-card" onclick="sendSuggestion('Các bước sơ cứu khi bị chảy máu cam?')">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <strong>Sơ cứu chảy máu cam</strong>
+                            <p style="margin:0; font-size: 0.8rem; color: #999;">Xử lý nhanh khi chảy máu mũi</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-card" onclick="sendSuggestion('Cách nhận biết và sơ cứu khi học sinh bị ngất xỉu?')">
+                        <i class="fas fa-dizzy"></i>
+                        <div>
+                            <strong>Sơ cứu ngất xỉu</strong>
+                            <p style="margin:0; font-size: 0.8rem; color: #999;">Quy trình phục hồi nhịp thở</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-card" onclick="sendSuggestion('Triệu chứng và cách phòng bệnh tay chân miệng?')">
+                        <i class="fas fa-virus"></i>
+                        <div>
+                            <strong>Bệnh tay chân miệng</strong>
+                            <p style="margin:0; font-size: 0.8rem; color: #999;">Phòng lây lan trong lớp học</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-card" onclick="sendSuggestion('Làm thế nào để giảm stress áp lực thi cử?')">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <strong>Giải tỏa stress</strong>
+                            <p style="margin:0; font-size: 0.8rem; color: #999;">Tâm lý học đường lành mạnh</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="chat-input">
+        <form id="chat-form" class="chat-input-inner">
+            <input id="user-input" placeholder="Nhập câu hỏi tại đây (ví dụ: Quy trình sơ cứu hóc dị vật)..." autocomplete="off">
+            <button type="submit" class="send-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </footer>
+</div>
+
+<script src="/js/chat.js"></script>
+</body>
+</html>
